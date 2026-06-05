@@ -1,0 +1,22 @@
+{
+  "name": "vedaai-assessment-creator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VedaAI full-stack assessment creator assignment",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev -w @vedaai/web\" \"npm run dev -w @vedaai/api\"",
+    "dev:full": "concurrently -n web,api,worker -c cyan,green,magenta \"npm run dev -w @vedaai/web\" \"npm run dev -w @vedaai/api\" \"npm run worker -w @vedaai/api\"",
+    "build": "npm run build -w @vedaai/shared && npm run build -w @vedaai/api && npm run build -w @vedaai/web",
+    "lint": "npm run lint -w @vedaai/web && npm run lint -w @vedaai/api",
+    "typecheck": "npm run build -w @vedaai/shared && npm run typecheck -w @vedaai/api && npm run typecheck -w @vedaai/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
